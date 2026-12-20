@@ -1,5 +1,7 @@
 # Workflow Automation Simulator
 
+[Open the live simulator](https://jzahm.github.io/workflow-automation-simulator/) · [Deployment verification](QA_REPORT.md)
+
 An independent, AI-assisted portfolio project by **Julia Zahm**. Design a branching process, inspect how it handles exceptions and estimate the human effort behind a proposed automation.
 
 The simulator runs in the browser with fictional records. It sends no messages, assigns no real tasks and makes no purchasing decisions. All estimates use adjustable assumptions.
@@ -82,16 +84,14 @@ Calculations retain precision until display. Negative estimates remain visible. 
 
 A fixed action vocabulary and acyclic graphs make paths explainable and bounded. Session history provides replay evidence without a database. Multiple tabs, distributed delivery guarantees, concurrent edits and live integrations are outside scope. The engine enforces structural rules. Designers remain responsible for meaningful custom labels, targets and effort classifications.
 
-## Publish on GitHub Pages
+## GitHub Pages deployment
 
-1. Create an empty GitHub repository named `workflow-automation-simulator`. Under **Settings → Pages**, choose **GitHub Actions** as the deployment source.
-2. Add the remote and push the local main branch. Replace YOUR-ACCOUNT with your GitHub username.
+The [public repository](https://github.com/JZahm/workflow-automation-simulator) deploys from main using GitHub Actions. Each push installs locked dependencies, runs the unit tests, builds the application and publishes only `dist/`. Vite uses relative assets and the app has one entry point.
+
+The live site returned HTTP 200 and passed **21 of 21 browser checks** across Chrome, Firefox and WebKit. All 42 unit tests and all 24 local browser tests passed. The three local-only checks open the standalone HTML file.
+
+To verify the public site again with the browser prerequisites installed, run the following command from the repository root.
 
 ```sh
-git remote add origin https://github.com/YOUR-ACCOUNT/workflow-automation-simulator.git
-git push -u origin main
+TEST_PAGES=1 npm run demo
 ```
-
-3. The included workflow runs npm ci, unit tests and the production build, then deploys only `dist/`. Run browser QA locally before a release. Open the URL in the successful Pages deployment, reload it and repeat the S2 walkthrough.
-
-Vite emits relative assets. Views use local state and share a single entry point, so refresh requires no route rewrite.

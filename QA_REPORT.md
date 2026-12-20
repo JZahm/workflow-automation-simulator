@@ -1,10 +1,22 @@
 # QA report · Workflow Automation Simulator v1.0
 
-**December 18, 2026 · Local release candidate**
+## Public deployment
 
-The production build passed local acceptance testing. GitHub deployment and public URL verification remain pending. There is no configured remote.
+[Open the live simulator](https://jzahm.github.io/workflow-automation-simulator/) · [Successful deployment](https://github.com/JZahm/workflow-automation-simulator/actions/runs/50634150976)
 
-## Execution record
+The public URL returned **HTTP 200**. The tested application at commit `bbd008d` passed **21 of 21 live checks** in 9.3 seconds with no failures or skips. The deployment job completed a clean npm ci, unit tests, production build and Pages publication. GitHub flagged a non-blocking runtime deprecation warning for several Actions.
+
+| Browser | Live tests | Accessibility scans |
+|---|---:|---:|
+| Chrome | 7/7 | 4 |
+| Firefox | 7/7 | 4 |
+| WebKit | 7/7 | 4 |
+
+Run `TEST_PAGES=1 npm run demo` to target the public URL without a local server. The seven scenarios per browser cover keyboard editing and persistence, batch results and exports, failure recovery and duplicate suppression, narrow layouts, inert JSON, accessibility and onboarding corrections. Each accessibility scenario scans four views. The three standalone HTML checks apply only to local files.
+
+The pre-publication review covered tracked source files, test fixtures, workflow configuration and documentation. No credentials, private keys or confidential records were identified. The fictional sample address uses example.test.
+
+## Local execution record · December 18, 2026
 
 | Check | Observed result |
 |---|---|
@@ -29,7 +41,7 @@ Reproduce using the [README](README.md). Assertions are in [tests.ts](tests.ts) 
 | AC15–16 | Parsed both downloads. Verified 13 service nodes, 11 result rows and edited hourly cost. Confirmed saved edits survived refresh, canceled reset retained unsaved edits, accepted reset restored the trigger, and results disappeared on refresh. |
 | AC17 | Malformed JSON, oversized UTF-8 input, 101 records, 101 nodes and deep nesting tested. Markup-like ID produced no image or network request during the interaction. Browser policy blocks outbound connections in the built app. |
 | AC18 | All four screens fit the narrow viewport without page-level horizontal overflow. The diagram scrolls internally and List offers a stacked alternative. Keyboard actions and automated accessibility scans passed. |
-| AC19 | Local build and subpath refresh passed. GitHub Actions YAML included. Remote workflow execution and live Pages URL remain unverified. |
+| AC19 | GitHub Actions installed dependencies, tested, built and deployed the site. Anonymous HTTP access, live navigation, downloads and reloads passed in all three engines. |
 | AC20 | README, versioned manifest, screenshot, QA evidence, deployment procedure and limitations included. |
 
 ## Independent calculation check
